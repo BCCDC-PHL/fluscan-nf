@@ -5,7 +5,7 @@
  *   -------------------------------------------------------------
  *   Hashes each input FASTA, validates and cleans it, aggregates the consensus QC rows and
  *   runs FluMut, once per sample however many FASTA branches consume the result. With
- *   --db_pool, a sample without a sample sheet DB cell gets the pool bundle its HA and NA
+ *   --db_dir, a sample without a sample sheet DB cell gets the pool bundle its HA and NA
  *   match best (select_db); a sample with no confident match goes to neither branch.
  *
  *   The sample name comes from the input filename (modules/shared/sample_id.nf); input
@@ -68,12 +68,12 @@ workflow FASTA_PREP {
             .map { sample_id, hash, prepare, mutations -> [sample_id, [hash, prepare, mutations]] }
 
         ch_db = ch_named_db
-        if (params.db_pool != 'NO_FILE') {
+        if (params.db_dir != 'NO_FILE') {
             // One BLAST db over every pool bundle, headers prefixed bundle|accession|subtype|segment.
-            def pool = resolve_pool(params.db_pool, [])
+            def pool = resolve_pool(params.db_dir, [])
             ch_pool_fasta = Channel.fromList(pool.values() as List)
-                .collectFile(name: 'db_pool.fa', sort: true) { db -> db.blastn.text.trim().replaceAll(/(?m)^>/, ">${db.name}|") + '\n' }
-            makeblastdb(ch_pool_fasta.map { fasta -> ['db_pool', fasta] })
+                .collectFile(name: 'db_dir.fa', sort: true) { db -> db.blastn.text.trim().replaceAll(/(?m)^>/, ">${db.name}|") + '\n' }
+            makeblastdb(ch_pool_fasta.map { fasta -> ['db_dir', fasta] })
 
             // Cleaned samples without a named bundle -> [sample_id, consensus, pool BLAST db]
             select_db(prepare_consensus.out.cleaned

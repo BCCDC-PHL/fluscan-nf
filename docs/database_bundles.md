@@ -56,7 +56,7 @@ rejects a sheet with a `DB` column.
 
 ### Bundle pool: choosing a bundle per sample
 
-In FASTA mode `--db_pool` replaces `--db` with a directory of bundles, one per subtype.
+In FASTA mode `--db_dir` replaces `--db` with a directory of bundles, one per subtype.
 A bundle can be a real directory or a symlink:
 
 ```
@@ -69,7 +69,7 @@ pool/
 ```
 nextflow run BCCDC-PHL/fluscan-nf -profile conda \
   --fasta_input /path/to/consensus_fastas \
-  --db_pool /path/to/refs/pool \
+  --db_dir /path/to/refs/pool \
   --outdir /path/to/output
 ```
 
@@ -93,8 +93,8 @@ holds the bundle of every sample that was analysed.
 
 The run stops before any task starts if a pool bundle's `blastn_db.fa` holds more than one
 subtype or two bundles share one. Because each subtype has exactly one bundle, every
-sample of a subtype is numbered against the same reference. `--db` and `--db_pool`
-together are an error, and the short-read workflow rejects `--db_pool`.
+sample of a subtype is numbered against the same reference. `--db` and `--db_dir`
+together are an error, and the short-read workflow rejects `--db_dir`.
 
 Pool bundles are resolved with the FASTA-mode requirements, so each needs all three
 components. Run-level per-bundle steps such as `makeblastdb`, the pipeline provenance

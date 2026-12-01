@@ -202,7 +202,7 @@ def check_nextclade(root: Path, report: Report) -> None:
 def check_reference_accessions(root: Path, report: Report) -> None:
     """Warn where blastn_db.fa and a Nextclade dataset hold different reference records.
 
-    PAFTOOLS and --db_pool selection use the BLAST records, NEXTCLADE its datasets, so a
+    PAFTOOLS and --db_dir selection use the BLAST records, NEXTCLADE its datasets, so a
     mismatch calls the two branches against different references.
     """
     fasta = root / "blastn_db.fa"

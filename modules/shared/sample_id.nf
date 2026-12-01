@@ -84,9 +84,9 @@ def samplesheet_channel(String path, List<String> columns) {
     })
 }
 
-// The bundle for a FASTA sample without a DB cell: --db, or null when --db_pool selects it.
+// The bundle for a FASTA sample without a DB cell: --db, or null when --db_dir selects it.
 def default_db_path() {
-    return params.db_pool == 'NO_FILE' ? params.db : null
+    return params.db_dir == 'NO_FILE' ? params.db : null
 }
 
 // FASTA-mode samples as [sample_id, FASTA, bundle path or null, input ID]. The bundle is the
@@ -103,12 +103,12 @@ def fasta_sample_channel() {
 }
 
 // Every bundle path the input names, by the same rule as fasta_sample_channel, plus every
-// --db_pool bundle. Read eagerly so each bundle is validated before any task runs.
+// --db_dir bundle. Read eagerly so each bundle is validated before any task runs.
 def input_db_paths() {
     def rows = params.samplesheet_input == 'NO_FILE' ? [] : file(params.samplesheet_input).splitCsv(header: true, strip: true)
     def named = (!rows || !('FASTA' in rows[0].keySet()))
         ? [default_db_path()]
         : rows.collect { row -> row.DB ?: default_db_path() }
-    def pool = params.db_pool == 'NO_FILE' ? [] : pool_db_paths(params.db_pool)
+    def pool = params.db_dir == 'NO_FILE' ? [] : pool_db_paths(params.db_dir)
     return (named.findAll() + pool).unique()
 }

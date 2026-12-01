@@ -29,7 +29,7 @@ log.info """
   fastaInputDir     : ${params.fasta_input}
   samplesheet       : ${params.samplesheet_input}
   database          : ${dbs.values().collect { db_summary(it) }.join('\n                      ')}
-  database pool     : ${params.db_pool}
+  database dir      : ${params.db_dir}
   primers           : ${params.primers}
   outdir            : ${params.outdir}
   pipeline run name : ${workflow.runName}
@@ -57,15 +57,15 @@ workflow {
         error "ERROR: the short-read workflow takes one --db bundle; remove the DB column from ${params.samplesheet_input}."
     }
 
-    if (params.db_pool != 'NO_FILE') {
+    if (params.db_dir != 'NO_FILE') {
         if (params.db != 'NO_FILE') {
-            error "ERROR: Provide only one of --db or --db_pool."
+            error "ERROR: Provide only one of --db or --db_dir."
         }
         if (params.fastq_input != 'NO_FILE' || 'R1' in header) {
-            error "ERROR: --db_pool applies to FASTA input only; the short-read workflow takes one --db bundle."
+            error "ERROR: --db_dir applies to FASTA input only; the short-read workflow takes one --db bundle."
         }
         // Checked up front: one subtype per bundle, none shared.
-        resolve_pool(params.db_pool, [])
+        resolve_pool(params.db_dir, [])
     }
 
     if (params.fastq_input != 'NO_FILE' || 'R1' in header) {
