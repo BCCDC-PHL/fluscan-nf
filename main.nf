@@ -11,7 +11,7 @@ include { PAFTOOLS }   from './workflows/paftools.nf'
 include { NEXTCLADE }  from './workflows/nextclade.nf'
 include { resolve_dbs }     from './modules/shared/database.nf'
 include { db_summary }      from './modules/shared/database.nf'
-include { resolve_db_dir }    from './modules/shared/database.nf'
+include { resolve_db_dir }  from './modules/shared/database.nf'
 include { input_db_paths }  from './modules/shared/sample_id.nf'
 
 // Resolved with no required components: this only checks that every bundle the input names

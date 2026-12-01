@@ -23,7 +23,7 @@ include { flumut }                  from '../modules/shared/flumut.nf'
 include { fasta_sample_channel }    from '../modules/shared/sample_id.nf'
 include { input_db_paths }          from '../modules/shared/sample_id.nf'
 include { resolve_dbs }             from '../modules/shared/database.nf'
-include { resolve_db_dir }            from '../modules/shared/database.nf'
+include { resolve_db_dir }          from '../modules/shared/database.nf'
 include { makeblastdb }             from '../modules/shared/blast.nf'
 include { select_db }               from '../modules/shared/select_db.nf'
 

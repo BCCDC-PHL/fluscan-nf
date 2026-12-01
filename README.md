@@ -182,8 +182,8 @@ See [docs/database_bundles.md](docs/database_bundles.md) for the full layout, th
 scripts/validate_db.py /path/to/refs/gsgd
 ```
 
-In FASTA mode, `--db_dir /path/to/refs/db_dir` takes the place of `--db`. The path is a
-directory of bundles, one per subtype. Each sample without a `DB` cell gets the bundle its
+In FASTA mode, `--db_dir /path/to/refs/db_dir` names a directory of bundles, one per
+subtype; give it or `--db`, not both. Each sample without a `DB` cell gets the bundle its
 HA and NA both match best, provided both hits pass `--db_select_min_identity` (default 75%)
 and `--db_select_min_coverage` (default 0.5). A sample with no confident match is left out
 of both branches. Every sample that went through selection gets a row in

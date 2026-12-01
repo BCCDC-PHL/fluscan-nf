@@ -25,8 +25,8 @@
 // NEXTCLADE requires 'nextclade'.
 //
 // SHORT_READ uses the one --db bundle. In FASTA mode each sample carries its own bundle
-// (the sample sheet's DB column, else --db), so one run can hold several. With --db_dir
-// instead of --db, a sample without a DB cell gets the --db_dir bundle its HA and NA match best.
+// (the sample sheet's DB column, else --db), so one run can hold several. With --db_dir,
+// a sample without a DB cell gets the --db_dir bundle its HA and NA match best.
 // --db_dir is a directory of bundles, each holding one subtype, no two sharing one.
 
 import org.yaml.snakeyaml.Yaml

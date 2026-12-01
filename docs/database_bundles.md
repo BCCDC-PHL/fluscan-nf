@@ -56,8 +56,8 @@ rejects a sheet with a `DB` column.
 
 ### db_dir: choosing a bundle per sample
 
-In FASTA mode `--db_dir` replaces `--db` with a directory of bundles, one per subtype.
-A bundle can be a real directory or a symlink:
+In FASTA mode `--db_dir` names a directory of bundles, one per subtype. A bundle can be a
+real directory or a symlink:
 
 ```
 db_dir/
