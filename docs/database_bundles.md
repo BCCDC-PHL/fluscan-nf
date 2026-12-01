@@ -54,13 +54,13 @@ Bundle names (`db.yml` `name`, else the directory name) must differ within a run
 run-level outputs are filed under them in `aggregate/nextclade/<name>/`. The short-read workflow takes one `--db` and
 rejects a sheet with a `DB` column.
 
-### Bundle pool: choosing a bundle per sample
+### db_dir: choosing a bundle per sample
 
 In FASTA mode `--db_dir` replaces `--db` with a directory of bundles, one per subtype.
 A bundle can be a real directory or a symlink:
 
 ```
-pool/
+db_dir/
 ├── wisconsin588/   -> ../h1n1/wisconsin588
 ├── darwin6/        -> ../h3n2/darwin6
 └── chicken2021/    -> ../h5n1/chicken2021
@@ -69,12 +69,12 @@ pool/
 ```
 nextflow run BCCDC-PHL/fluscan-nf -profile conda \
   --fasta_input /path/to/consensus_fastas \
-  --db_dir /path/to/refs/pool \
+  --db_dir /path/to/refs/db_dir \
   --outdir /path/to/output
 ```
 
-A sample with a `DB` cell uses that bundle. Every other sample gets a bundle from the pool.
-`select_db` BLASTs the cleaned consensus against every pool bundle's `blastn_db.fa` and
+A sample with a `DB` cell uses that bundle. Every other sample gets a bundle from `--db_dir`.
+`select_db` BLASTs the cleaned consensus against every `--db_dir` bundle's `blastn_db.fa` and
 keeps, per bundle, the highest-bitscore HA-to-HA and NA-to-NA hit. A bundle is assigned
 only when all of these hold:
 
@@ -84,21 +84,21 @@ only when all of these hold:
 - both hits cover at least `--db_select_min_coverage` of the query (default 0.5)
 
 Every other sample is unassigned and goes to neither PAFTOOLS nor NEXTCLADE. Examples are
-an H5N5 or a swine H1N2 with no matching bundle in the pool, or a partial HA.
+an H5N5 or a swine H1N2 with no matching bundle in `--db_dir`, or a partial HA.
 `aggregate/db_selection.tsv` has one row per selected sample. It gives the `status`
 (`assigned`, `missing_segment`, `no_hit`, `disagree`, `below_threshold`), the top HA and
 NA hits with identity, coverage and bitscore, and the runner-up bundle by combined HA+NA
 bitscore. Samples given a bundle by a `DB` cell are not listed. `aggregate/sample_ids.csv`
 holds the bundle of every sample that was analysed.
 
-The run stops before any task starts if a pool bundle's `blastn_db.fa` holds more than one
+The run stops before any task starts if a `--db_dir` bundle's `blastn_db.fa` holds more than one
 subtype or two bundles share one. Because each subtype has exactly one bundle, every
 sample of a subtype is numbered against the same reference. `--db` and `--db_dir`
 together are an error, and the short-read workflow rejects `--db_dir`.
 
-Pool bundles are resolved with the FASTA-mode requirements, so each needs all three
+`--db_dir` bundles are resolved with the FASTA-mode requirements, so each needs all three
 components. Run-level per-bundle steps such as `makeblastdb`, the pipeline provenance
-record and `coordinate_conversion` run for every pool bundle, including bundles no sample
+record and `coordinate_conversion` run for every `--db_dir` bundle, including bundles no sample
 was assigned to.
 
 ### Bundles may be partial

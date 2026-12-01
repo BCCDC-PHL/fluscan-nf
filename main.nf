@@ -11,7 +11,7 @@ include { PAFTOOLS }   from './workflows/paftools.nf'
 include { NEXTCLADE }  from './workflows/nextclade.nf'
 include { resolve_dbs }     from './modules/shared/database.nf'
 include { db_summary }      from './modules/shared/database.nf'
-include { resolve_pool }    from './modules/shared/database.nf'
+include { resolve_db_dir }    from './modules/shared/database.nf'
 include { input_db_paths }  from './modules/shared/sample_id.nf'
 
 // Resolved with no required components: this only checks that every bundle the input names
@@ -65,7 +65,7 @@ workflow {
             error "ERROR: --db_dir applies to FASTA input only; the short-read workflow takes one --db bundle."
         }
         // Checked up front: one subtype per bundle, none shared.
-        resolve_pool(params.db_dir, [])
+        resolve_db_dir(params.db_dir, [])
     }
 
     if (params.fastq_input != 'NO_FILE' || 'R1' in header) {

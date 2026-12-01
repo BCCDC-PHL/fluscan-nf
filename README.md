@@ -51,7 +51,7 @@ flowchart TD
         direction TB
         prepare[prepare_consensus]
         prep_flumut[flumut]
-        select_db[select_db: HA/NA BLAST against the bundle pool]
+        select_db[select_db: HA/NA BLAST against the db_dir bundles]
 
         prepare --> prep_flumut
         prepare -.->|"if --db_dir and no DB cell"| select_db
@@ -182,13 +182,13 @@ See [docs/database_bundles.md](docs/database_bundles.md) for the full layout, th
 scripts/validate_db.py /path/to/refs/gsgd
 ```
 
-In FASTA mode, `--db_dir /path/to/refs/pool` takes the place of `--db`. The path is a
+In FASTA mode, `--db_dir /path/to/refs/db_dir` takes the place of `--db`. The path is a
 directory of bundles, one per subtype. Each sample without a `DB` cell gets the bundle its
 HA and NA both match best, provided both hits pass `--db_select_min_identity` (default 75%)
 and `--db_select_min_coverage` (default 0.5). A sample with no confident match is left out
 of both branches. Every sample that went through selection gets a row in
 `aggregate/db_selection.tsv`. See
-[docs/database_bundles.md](docs/database_bundles.md#bundle-pool-choosing-a-bundle-per-sample).
+[docs/database_bundles.md](docs/database_bundles.md#db_dir-choosing-a-bundle-per-sample).
 
 ## Usage
 
@@ -275,7 +275,7 @@ The PAFTOOLS and NEXTCLADE VCFs declare and write the placeholder `FORMAT/GQ` as
 | `${sample_id}.fasta` | Validated consensus FASTA with headers normalised to `{sample_id}_{SEGMENT}` |
 | `qc/*_qc_report.tsv` | QC report from consensus preparation |
 | `db_selection/*_db_selection.tsv` | *Optional* (`--db_dir`): the sample's bundle selection row (also collected in `aggregate/db_selection.tsv`) |
-| `db_selection/*_db_selection_blastn.tsv` | *Optional* (`--db_dir`): BLAST of the consensus against every pool bundle |
+| `db_selection/*_db_selection_blastn.tsv` | *Optional* (`--db_dir`): BLAST of the consensus against every `--db_dir` bundle |
 | `blast/*_ref.fasta` | Multi-FASTA containing the optimal reference sequences selected for each segment |
 | `blast/*_blastn.tsv` | BLAST search results against the reference database |
 | `blast/*_blastn_filter.tsv` | Filtered BLAST search results |

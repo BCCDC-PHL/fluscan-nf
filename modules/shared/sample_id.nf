@@ -1,6 +1,6 @@
 // shared/sample_id.nf - the one place a consensus or sample sheet sample_id is derived.
 
-include { pool_db_paths } from './database.nf'
+include { db_dir_paths } from './database.nf'
 //
 // The value this produces is final. It keys every channel and names every file
 // from prepare_consensus onward, so nothing downstream may re-derive or edit it:
@@ -109,6 +109,6 @@ def input_db_paths() {
     def named = (!rows || !('FASTA' in rows[0].keySet()))
         ? [default_db_path()]
         : rows.collect { row -> row.DB ?: default_db_path() }
-    def pool = params.db_dir == 'NO_FILE' ? [] : pool_db_paths(params.db_dir)
-    return (named.findAll() + pool).unique()
+    def dir_paths = params.db_dir == 'NO_FILE' ? [] : db_dir_paths(params.db_dir)
+    return (named.findAll() + dir_paths).unique()
 }

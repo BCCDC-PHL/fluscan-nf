@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Choose a sample's reference bundle from a BLAST of its HA and NA against a bundle pool.
+"""Choose a sample's reference bundle from a BLAST of its HA and NA against every --db_dir bundle.
 
-Pool subjects are headed bundle|accession|subtype|segment. For HA and NA separately, each
+Subjects are headed bundle|accession|subtype|segment. For HA and NA separately, each
 bundle's hit is its highest-bitscore alignment to the same segment. A bundle is assigned
 only when it is the top bundle for HA and for NA, and both hits pass the identity and
 query-coverage cutoffs. Otherwise the sample is unassigned and the bundle file is empty.
@@ -29,7 +29,7 @@ OUTPUT_COLUMNS = [
 
 def get_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('blastn', type=Path, help='blastn -outfmt 6 TSV of the sample against the pool')
+    parser.add_argument('blastn', type=Path, help='blastn -outfmt 6 TSV of the sample against the --db_dir bundles')
     parser.add_argument('--query', type=Path, required=True, help='Cleaned consensus FASTA ({sample_id}_{SEGMENT} headers)')
     parser.add_argument('--sample-id', required=True)
     parser.add_argument('--min-identity', type=float, required=True, help='Minimum percent identity of each HA/NA hit')

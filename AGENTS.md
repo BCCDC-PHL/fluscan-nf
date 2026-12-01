@@ -32,7 +32,7 @@ The canonical segment set is `PB2`, `PB1`, `PA`, `HA`, `NP`, `NA`, `M`, and
   QC-aggregates the consensus input and runs FluMut once, then hands the cleaned
   FASTAs and their provenance records to both branches. With `--db_dir` it also
   runs `select_db` (`modules/shared/select_db.nf`, `bin/select_db.py`), which
-  BLASTs each sample against all pool bundles. A bundle is assigned only when it
+  BLASTs each sample against every `--db_dir` bundle. A bundle is assigned only when it
   is the top HA and the top NA hit and both pass the identity and coverage
   cutoffs. An unassigned sample gets a row in `aggregate/db_selection.tsv` and is
   absent from `FASTA_PREP.out.db`, so neither branch sees it.
@@ -76,7 +76,7 @@ The canonical segment set is `PB2`, `PB1`, `PA`, `HA`, `NP`, `NA`, `M`, and
 | `docs/watchlists.md` | Custom watchlist schema, matching rules, and the HA1/HA numbering trap |
 | `assets/watchlists/` | The shipped `*watchlist.csv` files; `--watchlist_dir` defaults here |
 | `modules/shared/sample_id.nf` | The only place a consensus or sample sheet `sample_id` is derived; holds `fasta_sample_channel` (FASTA input with each sample's bundle), `input_db_paths` (every bundle the input names) and `samplesheet_channel` (SHORT_READ). Changing `clean_sample_id` renames every output |
-| `modules/shared/database.nf` | The only place that knows the bundle layout; `resolve_db` validates one bundle up front and `resolve_dbs` every bundle a run uses, keyed by name; `resolve_pool` resolves a `--db_dir` directory and enforces one subtype per bundle. Also holds the canonical segment list, `@Field DB_SEGMENTS`, which it uses to check each segment's dataset |
+| `modules/shared/database.nf` | The only place that knows the bundle layout; `resolve_db` validates one bundle up front and `resolve_dbs` every bundle a run uses, keyed by name; `resolve_db_dir` resolves a `--db_dir` directory and enforces one subtype per bundle. Also holds the canonical segment list, `@Field DB_SEGMENTS`, which it uses to check each segment's dataset |
 | `scripts/validate_db.py` | Deeper, contents-level bundle check; run after building or moving a bundle |
 | `docs/database_bundles.md` | Bundle layout, `db.yml` schema, how to build and validate one |
 | `README.md` | User-facing inputs, commands, outputs, and architecture |
@@ -119,8 +119,8 @@ The canonical segment set is `PB2`, `PB1`, `PA`, `HA`, `NP`, `NA`, `M`, and
   outputs under `aggregate/nextclade/<db>/`.
 - The nucleotide reference FASTA used for BLAST has headers
   `accession|subtype|segment`. The `--db_dir` BLAST db prefixes them with the
-  bundle name (`bundle|accession|subtype|segment`). `resolve_pool` requires each
-  pool bundle to hold one subtype and no two bundles to share one, so selection
+  bundle name (`bundle|accession|subtype|segment`). `resolve_db_dir` requires each
+  `--db_dir` bundle to hold one subtype and no two bundles to share one, so selection
   picks a subtype and its numbering is the same for every sample.
 - Nextclade datasets live in uppercase per-segment subdirectories (`HA/`, `PB2/`,
   …) and must contain the expected dataset reference and annotation files.
