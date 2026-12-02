@@ -27,9 +27,9 @@ The canonical segment set is `PB2`, `PB1`, `PA`, `HA`, `NP`, `NA`, `M`, and
   each sample without a `DB` cell gets one chosen by `select_db`.
 - `SHORT_READ` performs read QC/primer trimming, downsampling, assembly,
   BLAST-based reference selection, mapping, LoFreq calling, SnpEff annotation,
-  MNV correction, consensus generation, and FluMut screening.
+  MNV correction, consensus generation, FluMut screening, and GenoFLU genotyping.
 - In FASTA mode, `FASTA_PREP` (`workflows/fasta-prep.nf`) hashes, cleans and
-  QC-aggregates the consensus input and runs FluMut once, then hands the cleaned
+  QC-aggregates the consensus input and runs FluMut and GenoFLU once, then hands the cleaned
   FASTAs and their provenance records to both branches. With `--db_dir` it also
   runs `select_db` (`modules/shared/select_db.nf`, `bin/select_db.py`), which
   BLASTs each sample against every `--db_dir` bundle. A bundle is assigned only when it
@@ -66,11 +66,11 @@ The canonical segment set is `PB2`, `PB1`, `PA`, `HA`, `NP`, `NA`, `M`, and
 | `main.nf` | Entry point and workflow dispatch |
 | `nextflow.config` | Parameters, Conda profile, resources, reports |
 | `workflows/` | Channel wiring for the three top-level workflows and the `FASTA_PREP` subworkflow both FASTA branches take their input from |
-| `modules/shared/` | Reused BLAST, consensus, FluMut, post-processing, and provenance processes |
+| `modules/shared/` | Reused BLAST, consensus, FluMut, GenoFLU, post-processing, and provenance processes |
 | `modules/{short_read,paftools,nextclade}/` | Branch-specific processes |
 | `bin/` | Python CLI entry points *only* — Nextflow puts this directory on `PATH` for every task, so nothing that is merely importable belongs here |
 | `bin/lib/` | Modules the entry points import: `tools.py` (VCF I/O), `flu_gene_names.py` (gene-key aliases and the known-gene set), `blast.py` (the BLAST `-outfmt` column list), and `aa_markers.py` (`ANN=` extraction, HGVS.p parsing, the `MNV_UNRESOLVED` test). Reached as `from lib.… import …`; Python already puts a script's own directory on `sys.path`, so no packaging or `__init__.py` is involved |
-| `environments/` | Pinned Conda runtime definitions |
+| `environments/` | Pinned Conda runtime definitions (`fluscan`, `nextclade`, `genoflu`) |
 | `tests/` | Python unit and CLI tests |
 | `docs/vcf_annotation_and_flumut_insertion.md` | Detailed Nextclade VCF and FluMutDB semantics |
 | `docs/watchlists.md` | Custom watchlist schema, matching rules, and the HA1/HA numbering trap |
