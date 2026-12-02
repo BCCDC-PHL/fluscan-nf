@@ -28,7 +28,7 @@ workflow PAFTOOLS {
     take:
         ch_cleaned              // [sample_id, cleaned consensus FASTA]
         ch_db                   // [sample_id, bundle name]
-        ch_prep_provenance      // [sample_id, [hash, prepare, flumut]]
+        ch_prep_provenance      // [sample_id, [hash, prepare, flumut(, genoflu)(, select_db)]]
 
     main:
 
