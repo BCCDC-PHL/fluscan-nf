@@ -122,8 +122,9 @@ workflow FASTA_PREP {
         }
 
         // Input ID to sample_id and bundle, for joining results back to the submitter's IDs.
-        ch_samples.join(ch_db)
-            .map { sample_id, fasta, db_path, input_id, db_name -> "${input_id},${sample_id},${db_name}\n" }
+        // Every input gets a row; the bundle is blank for a sample that was not analysed.
+        ch_samples.join(ch_db, remainder: true)
+            .map { sample_id, fasta, db_path, input_id, db_name -> "${input_id},${sample_id},${db_name ?: ''}\n" }
             .collectFile(
                 name: 'sample_ids.csv',
                 storeDir: "${params.outdir}/aggregate",
