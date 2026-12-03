@@ -159,7 +159,7 @@ A blank `DB` cell falls back to `--db`, or with `--db_dir` to automatic selectio
 - Relative paths resolve against the directory `nextflow run` is launched from; absolute paths are safer.
 - The run stops before any task starts if a column or value is missing, a file does not exist, or two IDs clean to the same sample name.
 - `run_name`, which prefixes the run-level reports, is the sample sheet's filename without `.csv`.
-- `aggregate/sample_ids.csv` maps each analysed input ID (or FASTA filename) to its cleaned `sample_id` and bundle name.
+- `aggregate/sample_ids.csv` maps each input ID (or FASTA filename) to its cleaned `sample_id` and bundle name, blank when the sample was not analysed.
 - The short-read workflow takes a single `--db` and rejects a sheet with a `DB` column.
 - Give only one of `--fastq_input`, `--fasta_input` and `--samplesheet_input`.
 
@@ -316,7 +316,7 @@ The PAFTOOLS and NEXTCLADE VCFs declare and write the placeholder `FORMAT/GQ` as
 | `aggregate/${run_name}_fluscan-nf_multiqc_report.html` | MultiQC report summarising fastp, cutadapt, and FastQC results for all samples (short-read workflow only) |
 | `aggregate/paftools_qc_summary.tsv` | Run-level tabular summary of PAFTOOLS alignment coverage across all FASTA samples and segments |
 | `aggregate/nextclade_qc_summary.tsv` | One row per sample and segment Nextclade saw (NEXTCLADE workflow). `status` is FAIL, with no VCF written, when Nextclade could not align the segment (`not_aligned`), reports a frameshift (`frameshift`), or scores its stop codons `bad` (`stop_codons`); WARN when `coverage_pct` is below `--consensus_coverage_pass_pct` (default 90); otherwise PASS. `coverage_pct` is the share of the reference covered by called (non-N) bases, so a truncated or N-heavy segment WARNs but keeps its VCF. `identity_pct` is exact matches over the called bases plus insertions; it has no threshold and is low for a segment from a different lineage than the reference |
-| `aggregate/sample_ids.csv` | `input_id,sample_id,db`: each input's sample sheet `ID` (or FASTA filename), its cleaned `sample_id`, and the bundle it ran against (FASTA mode). A sample `--db_dir` left unassigned is absent |
+| `aggregate/sample_ids.csv` | `input_id,sample_id,db`: each input's sample sheet `ID` (or FASTA filename), its cleaned `sample_id`, and the bundle it ran against (FASTA mode). The bundle is blank for a sample that was not analysed, such as one `--db_dir` left unassigned or one `prepare_consensus` rejected |
 | `aggregate/db_selection.tsv` | *Optional* (`--db_dir`): one row per sample that went through bundle selection, with `status` (`assigned`, `missing_segment`, `no_hit`, `disagree`, `below_threshold`), the chosen bundle and subtype, the top HA and NA hits, and the runner-up bundle |
 | `aggregate/genoflu_summary.tsv` | Every `genoflu/*_genoflu.tsv` row, concatenated across the run (all workflows). Absent with `--skip_genoflu` |
 | `aggregate/consensus_qc_summary.tsv` | Every `*_qc_report.tsv` row from consensus preparation, concatenated across the run. A sample rejected at preparation — duplicate segment, or headers naming more than one sample — contributes no rows and is reported only in the Nextflow log |

@@ -89,7 +89,7 @@ an H5N5 or a swine H1N2 with no matching bundle in `--db_dir`, or a partial HA.
 (`assigned`, `missing_segment`, `no_hit`, `disagree`, `below_threshold`), the top HA and
 NA hits with identity, coverage and bitscore, and the runner-up bundle by combined HA+NA
 bitscore. Samples given a bundle by a `DB` cell are not listed. `aggregate/sample_ids.csv`
-holds the bundle of every sample that was analysed.
+lists every sample with the bundle it ran against, blank for a sample that was not analysed.
 
 The run stops before any task starts if a `--db_dir` bundle's `blastn_db.fa` holds more than one
 subtype or two bundles share one. Because each subtype has exactly one bundle, every
