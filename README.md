@@ -186,7 +186,8 @@ scripts/validate_db.py /path/to/refs/gsgd
 ```
 
 In FASTA mode, `--db_dir /path/to/refs/db_dir` names a directory of bundles, one per
-subtype; give it or `--db`, not both. Each sample without a `DB` cell gets the bundle its
+subtype; give it or `--db`, not both. Subdirectories without `blastn_db.fa` or
+`nextclade/`, such as an `archive/`, are ignored with a warning. Each sample without a `DB` cell gets the bundle its
 HA and NA both match best, provided both hits pass `--db_select_min_identity` (default 75%)
 and `--db_select_min_coverage` (default 0.5). A sample with no confident match is left out
 of both branches. Every sample that went through selection gets a row in

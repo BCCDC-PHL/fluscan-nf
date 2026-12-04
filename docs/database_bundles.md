@@ -63,8 +63,14 @@ real directory or a symlink:
 db_dir/
 ├── wisconsin588/   -> ../h1n1/wisconsin588
 ├── darwin6/        -> ../h3n2/darwin6
-└── chicken2021/    -> ../h5n1/chicken2021
+├── chicken2021/    -> ../h5n1/chicken2021
+└── archive/        ignored: no blastn_db.fa or nextclade/
 ```
+
+Only subdirectories holding `blastn_db.fa` or `nextclade/` count as bundles. Other
+folders, such as an `archive/` of retired references or a SnpEff data tree, are skipped
+and named in a warning at the start of the run. A subdirectory with only one of the two
+is still treated as a bundle and fails validation.
 
 ```
 nextflow run BCCDC-PHL/fluscan-nf -profile conda \

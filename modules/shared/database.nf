@@ -244,17 +244,24 @@ def db_summary(Map db) {
 }
 
 
-// Bundle roots in a --db_dir directory: its immediate subdirectories (symlinks followed).
+// Bundle roots in a --db_dir directory: its immediate subdirectories (symlinks followed)
+// that hold blastn_db.fa or nextclade/. Other subdirectories, such as an archive/, are
+// skipped with a warning; a bundle with only one of the two still fails validation.
 def db_dir_paths(String path) {
     def root = file(path)
     if (!root.isDirectory()) {
         error "ERROR: --db_dir ${path} is not a directory of reference database bundles."
     }
-    def paths = root.list().sort().collect { root.resolve(it) }.findAll { it.isDirectory() }*.toString()
-    if (!paths) {
-        error "ERROR: --db_dir ${path} holds no bundle directories."
+    def (bundles, skipped) = root.list().sort().collect { root.resolve(it) }.findAll { it.isDirectory() }
+        .split { it.resolve('blastn_db.fa').exists() || it.resolve('nextclade').isDirectory() }
+    if (skipped) {
+        // warn1 prints a message once; db_dir_paths runs several times per run.
+        log.warn1 "--db_dir ${path}: ignoring ${skipped*.name.join(', ')} (no blastn_db.fa or nextclade/)"
     }
-    return paths
+    if (!bundles) {
+        error "ERROR: --db_dir ${path} holds no bundle directories (none contain blastn_db.fa or nextclade/)."
+    }
+    return bundles*.toString()
 }
 
 
