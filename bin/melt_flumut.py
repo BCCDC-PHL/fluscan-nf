@@ -6,7 +6,7 @@ import argparse
 
 def melt_flumut(df):
 	melt_df = df.melt(id_vars='Sample', var_name='temp', value_name='allele')
-	cols = melt_df['temp'].str.split(":", expand=True)
+	cols = melt_df['temp'].str.split(":", n=1, expand=True).reindex(columns=[0, 1])
 	cols = cols.rename({0:'gene', 1:'mutation'}, axis=1)
 
 	melt_df = melt_df.drop('temp', axis=1).rename({'Sample':'sample'},axis=1)
