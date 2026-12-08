@@ -438,7 +438,7 @@ def test_no_hits_writes_a_header_only_file(tmp_path):
     result = run_cli("--vcf", vcf, "--watchlist", watchlist,
                      "--sample", "S1", "--segment", "PB2", "-o", out)
     assert result.returncode == 0, result.stderr
-    assert out.read_text().splitlines() == ["\t".join(watcher.COLUMNS)]
+    assert out.read_bytes() == ("\t".join(watcher.COLUMNS) + "\n").encode()
 
 
 def test_an_empty_vcf_is_not_an_error(tmp_path):
