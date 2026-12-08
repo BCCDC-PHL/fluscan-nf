@@ -264,7 +264,7 @@ def warn_ref_mismatches(
 def write_tsv(path: Path, rows: list[dict]) -> None:
     """Always writes the header, so 'scanned, found nothing' is not 'did not run'."""
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=COLUMNS, delimiter="\t", extrasaction="ignore")
+        writer = csv.DictWriter(handle, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
 

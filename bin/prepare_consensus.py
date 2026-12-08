@@ -269,7 +269,7 @@ def run(args: argparse.Namespace) -> int:
     SeqIO.write(records, str(args.output_fasta), 'fasta')
 
     with open(args.output_qc, 'w', newline='') as fh:
-        writer = csv.DictWriter(fh, fieldnames=[f.name for f in fields(SegmentQC)], delimiter='\t')
+        writer = csv.DictWriter(fh, fieldnames=[f.name for f in fields(SegmentQC)], delimiter='\t', lineterminator='\n')
         writer.writeheader()
         writer.writerows(asdict(row) for row in qc_rows)
 

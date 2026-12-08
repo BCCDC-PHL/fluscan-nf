@@ -694,7 +694,7 @@ def write_corrected_tsv(corrected_vcf_path: str, output_tsv_path: str) -> None:
         vcf.close()
 
     with open(output_tsv_path, "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=TSV_COLUMNS, delimiter="\t", extrasaction="ignore")
+        w = csv.DictWriter(fh, fieldnames=TSV_COLUMNS, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
     log.info("Wrote %d coding TSV rows -> %s", len(rows), output_tsv_path)

@@ -726,7 +726,7 @@ def write_nt_tsv(path: Path, source_name: str, builds: dict[str, SegmentBuild]) 
         "status",
     )
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, delimiter="\t")
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         for segment in SEGMENTS:
             build = builds[segment]
@@ -759,7 +759,7 @@ def write_aa_tsv(path: Path, source_name: str, builds: dict[str, SegmentBuild]) 
         "status",
     )
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, delimiter="\t")
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         for segment in SEGMENTS:
             build = builds[segment]
@@ -796,7 +796,7 @@ def write_qc_tsv(path: Path, source_name: str, builds: dict[str, SegmentBuild]) 
         "status",
     )
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, delimiter="\t")
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         for segment in SEGMENTS:
             build = builds[segment]

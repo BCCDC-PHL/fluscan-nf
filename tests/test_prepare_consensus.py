@@ -46,6 +46,7 @@ def run_cli(tmp_path, records, sample_id="SAMPLE-001", extra=()):
 
 
 def qc_by_segment(qc_path):
+    assert b"\r" not in qc_path.read_bytes()  # Nextflow collectFile mangles CRLF rows
     with open(qc_path) as handle:
         return {row["segment"]: row for row in csv.DictReader(handle, delimiter="\t")}
 
