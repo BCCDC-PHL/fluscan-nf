@@ -16,7 +16,7 @@ jobs:
       run:
         shell: bash -el {0}
     env:
-      NXF_VER: "25.04.2"
+      NXF_VER: "24.10.6"
     steps:
       - uses: actions/checkout@v4
 
