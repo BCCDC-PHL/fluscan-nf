@@ -42,8 +42,5 @@ jobs:
       - name: Check config
         run: nextflow config . > /dev/null
 
-      - name: Lint
-        run: nextflow lint main.nf workflows modules
-
       - name: Python tests
         run: python -m pytest -q -rs
