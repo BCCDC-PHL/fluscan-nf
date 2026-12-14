@@ -10,7 +10,7 @@ on:
 
 jobs:
   test:
-    name: Config, lint and Python tests
+    name: Config and Python tests
     runs-on: ubuntu-latest
     defaults:
       run:
