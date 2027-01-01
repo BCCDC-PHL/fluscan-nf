@@ -4,6 +4,8 @@ import logging
 import os
 import tempfile
 import re
+import sys
+from pathlib import Path
 import pandas as pd
 from subprocess import run
 
@@ -31,6 +33,15 @@ def filter_contig_headers(header_lines, accession):
         else:
             filtered.append(line)
     return filtered
+
+
+def select_genome(subtype, genomes):
+    """Return the influenza_<subtype> genome from *genomes*, or exit naming the subtype."""
+    genome = f'influenza_{subtype.lower()}'
+    if genome not in genomes:
+        sys.exit(f"ERROR: subtype {subtype} needs SnpEff genome {genome}, which this bundle "
+                 f"does not have; it has: {', '.join(genomes) or 'none'}")
+    return genome
 
 
 def run_snpeff(input_path, genome, output_path, config_path, data_dir):
@@ -62,6 +73,7 @@ def main():
     args = get_args()
 
     vcf_df, header_lines = read_vcf(args.input)
+    genomes = sorted(p.parent.name for p in Path(args.data_dir).glob('*/snpEffectPredictor.bin'))
 
     annotated_dfs = []
     ann_header_lines = None
@@ -86,7 +98,7 @@ def main():
             output_vcf = f'{args.outname}__{accession}__{subtype}__{segment}.vcf'
 
             write_vcf(renamed_df, seg_header_lines, tmp_vcf)
-            run_snpeff(tmp_vcf, f'influenza_{subtype.lower()}', output_vcf, args.config, args.data_dir)
+            run_snpeff(tmp_vcf, select_genome(subtype, genomes), output_vcf, args.config, args.data_dir)
 
         # Read back the annotated VCF and accumulate
         ann_df, ann_header_lines = read_vcf(output_vcf)

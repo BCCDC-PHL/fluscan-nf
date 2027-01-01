@@ -2,9 +2,6 @@
 *__pycache__*
 assets/database/*/snpeff
 assets/database/*/nextclade
-.github/data/assemblies
-.github/data/fastq
-.github/data/fluviewer_db
 .nextflow*
 work
 test_input
